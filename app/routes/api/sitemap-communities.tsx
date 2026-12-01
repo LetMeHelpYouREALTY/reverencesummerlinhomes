@@ -13,7 +13,6 @@ export async function loader({ request }: Route.LoaderArgs) {
     }
 
     const baseUrl = config.seo.siteUrl
-    const currentDate = new Date().toISOString()
 
     // List of community IDs that have actual route files (exclude communities without pages)
     const validCommunityIds = [
@@ -67,7 +66,6 @@ ${communityPages
   .map(
     page => `  <url>
     <loc>${baseUrl}${page.url}</loc>
-    <lastmod>${currentDate}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
 ${page.images

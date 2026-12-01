@@ -9,7 +9,6 @@ export async function loader(_args: Route.LoaderArgs) {
     }
 
     const baseUrl = config.seo.siteUrl
-    const currentDate = new Date().toISOString()
 
     // Static pages with enhanced priorities for real estate
     const staticPages = [
@@ -114,7 +113,6 @@ ${allPages
   .map(
     page => `  <url>
     <loc>${baseUrl}${page.url}</loc>
-    <lastmod>${currentDate}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`

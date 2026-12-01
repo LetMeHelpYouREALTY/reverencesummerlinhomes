@@ -9,7 +9,6 @@ export async function loader({ request }: Route.LoaderArgs) {
     }
 
     const baseUrl = config.seo.siteUrl
-    const currentDate = new Date().toISOString()
 
     // Only list real, indexable pages. Placeholder listing detail URLs were removed
     // (they returned errors); add entries here when real listing pages exist.
@@ -27,7 +26,6 @@ export async function loader({ request }: Route.LoaderArgs) {
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>${baseUrl}/properties</loc>
-    <lastmod>${currentDate}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -35,7 +33,6 @@ ${properties
   .map(
     property => `  <url>
     <loc>${baseUrl}/properties/${property.id}</loc>
-    <lastmod>${currentDate}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
